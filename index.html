@@ -95,6 +95,8 @@ background-image:linear-gradient(180deg,transparent 30px,#f19a9a 30px 31.5px,tra
 .card b{display:block;font:700 22px/1 var(--hand);margin-bottom:10px}
 .card p{margin:0;font:500 18px/24px var(--hand);white-space:pre-line;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .card.add{background:rgba(255,255,255,.28);border:2px dashed rgba(0,0,0,.18);box-shadow:none;display:grid;place-items:center;font:700 22px var(--hand);color:var(--mute)}
+.sig{text-align:center;margin:30px 0 0;font:600 12px var(--ui);color:var(--mute);opacity:.85}
+.sig b{font-weight:800}
 .local{font-size:13px;color:var(--mute);text-align:center;margin:0 0 12px}
 /* feutre */
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:8px 12px calc(env(safe-area-inset-bottom) + 12px);pointer-events:none}
@@ -187,6 +189,7 @@ body.fil .dock{z-index:55}
 <div class="toast" id="toast" hidden role="status"><span id="tm"></span><button id="tu" hidden>Annuler</button></div>
 <script>
 {
+const VERSION='1.1.0';
 const FB_CFG={apiKey:"AIzaSyCRn63fwfcQQ_Po2PYsJwSrP3YydYbcFuw",authDomain:"carnet-biberons.firebaseapp.com",projectId:"carnet-biberons",storageBucket:"carnet-biberons.firebasestorage.app",appId:"1:323340409238:web:0ea1884e5db0c4b6abe5b7"};
 const FB="https://www.gstatic.com/firebasejs/10.14.1/";
 const $=s=>document.querySelector(s);
@@ -246,7 +249,7 @@ function draw(){const a=document.activeElement;if(a&&$('#sw').hidden===false&&$(
   const ms=L('m').sort((a,b)=>(a.ts||0)-(b.ts||0));const last=ms[ms.length-1];const seen=LS.get('frigo.seen',0);
   const unread=ms.filter(m=>m.ts>seen&&m.by&&m.by!==moiNom()).length;const bd=$('#badge');bd.hidden=!unread;bd.textContent=unread;
   if(filOpen)filRender();
-  $('#view').innerHTML=(last?`<button class="lastword${last.by===moiNom()?' mine':''}" data-act="fil"><span class="magnet m-grn" style="right:22px"></span><span class="w">${esc(last.by||'Quelqu\'un')} · ${esc(hhmm(last.ts))}${unread?' · '+unread+' nouveau'+(unread>1?'x':''):''}</span><span class="x">${esc(last.tx)}</span></button>`:'')+(code?'':`<p class="local">Ce frigo n'est que sur ce téléphone. <button data-act="me" style="color:#2a6fb8;font-weight:800;text-decoration:underline">Le partager</button></p>`)+vSlate()+vPad()+vPosts()+vCards()}
+  $('#view').innerHTML=(last?`<button class="lastword${last.by===moiNom()?' mine':''}" data-act="fil"><span class="magnet m-grn" style="right:22px"></span><span class="w">${esc(last.by||'Quelqu\'un')} · ${esc(hhmm(last.ts))}${unread?' · '+unread+' nouveau'+(unread>1?'x':''):''}</span><span class="x">${esc(last.tx)}</span></button>`:'')+(code?'':`<p class="local">Ce frigo n'est que sur ce téléphone. <button data-act="me" style="color:#2a6fb8;font-weight:800;text-decoration:underline">Le partager</button></p>`)+vSlate()+vPad()+vPosts()+vCards()+`<p class="sig">Frigo <b>v${VERSION}</b> · Developed by <b>J.P</b></p>`}
 function vSlate(){const m=monday(wk),t=today();let rows='';let n=0;
   for(let i=0;i<7;i++){const d=add(m,i),dd=D(d);const c=s=>{const r=items['r_'+d+'_'+s];if(r&&r.plat)n++;return `<button class="cell${r&&r.plat?'':' vide'}" data-act="meal" data-v="${d}_${s}">${r&&r.plat?esc(r.plat):'—'}</button>`};
     rows+=`<div class="d${d===t?' now':''}">${JC[dd.getDay()]}.</div>${c('m')}${c('s')}`}
@@ -378,7 +381,7 @@ function meSheet(){const has=config&&config.noms;const link=code?location.origin
   <h3 style="margin-top:26px">Partager à deux</h3>
   ${code?`<p class="p">Envoie ce lien à l'autre personne. Elle l'ouvre dans Safari puis Partager → « Sur l'écran d'accueil ».</p><div class="code">${esc(link)}</div><div class="acts"><button class="btn pri" data-act="share">Envoyer le lien</button></div>`
   :`<p class="p">Crée le frigo commun : tout ce qui est déjà ici y sera copié.</p><div class="acts"><button class="btn pri" data-act="create">Créer notre frigo partagé</button></div>
-  <label class="fld" style="margin-top:14px"><span>Ou coller le lien reçu</span><input class="inp" id="join" placeholder="https://…#c=…"></label><div class="acts"><button class="btn" data-act="join">Rejoindre</button></div>`}`)}
+  <label class="fld" style="margin-top:14px"><span>Ou coller le lien reçu</span><input class="inp" id="join" placeholder="https://…#c=…"></label><div class="acts"><button class="btn" data-act="join">Rejoindre</button></div>`}<p class="sig">Frigo v${VERSION} · Developed by <b>J.P</b></p>`)}
 
 /* ---------- actions ---------- */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act],[data-seg]');if(!b)return;

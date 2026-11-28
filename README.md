@@ -1,4 +1,6 @@
-# Frigo
+# Frigo — v1.1.0
+
+_Developed by J.P_
 
 Carnet de bord du foyer, en forme de porte de frigo : ardoise des menus, bloc courses, post-its, fiches mémo et fil partagé.
 On écrit au feutre en bas (« lait, pain », « mardi soir curry », « Léa : pharmacie demain », « fait poubelles ») et l'appli range.
