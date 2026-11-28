@@ -68,7 +68,8 @@ box-shadow:0 12px 22px rgba(0,0,0,.18);background-image:linear-gradient(90deg,tr
 .pad h2 button{font:700 13px var(--ui);color:#2a6fb8;background:#e8f1fb;border-radius:999px;padding:8px 12px;min-height:36px}
 .it{display:flex;align-items:center;gap:8px;width:100%;text-align:left;min-height:34px;font:500 24px/34px var(--hand)}
 .it .tx{flex:1;overflow-wrap:anywhere}
-.it.pris .tx{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:#e2483d;color:#9aa6ae}
+.it.pris .tx{text-decoration:line-through;text-decoration-thickness:2.5px;text-decoration-color:#e2483d;color:#9aa6ae}
+.it .tx{transition:color .2s}
 .it .u{font:800 12px var(--ui);color:#fff;background:var(--red);border-radius:6px;padding:1px 6px}
 .it .by{font:700 11px var(--ui);color:#8c98a1}
 .more{font:600 14px var(--ui);color:#6b7882;padding-top:4px}
@@ -253,12 +254,14 @@ function vSlate(){const m=monday(wk),t=today();let rows='';let n=0;
   return `<section class="slate"><span class="magnet m-red" style="left:24px"></span><span class="magnet m-blu" style="right:24px"></span>
   <h2>Au menu <small>${lab} · ${n}/14</small></h2><div class="wk"><span></span><span class="h">Midi</span><span class="h">Soir</span>${rows}</div>
   <div class="slatebar"><button class="chalkbtn" data-act="wk" data-v="-1" aria-label="Semaine précédente">‹</button><button class="chalkbtn" data-act="wk" data-v="1" aria-label="Semaine suivante">›</button><button class="chalkbtn" data-act="wkc" style="margin-left:auto">Ingrédients → courses</button></div></section>`}
-function vPad(){const all=L('c');const todo=all.filter(c=>!c.pris).sort((a,b)=>(b.u?1:0)-(a.u?1:0)||(a.ts||0)-(b.ts||0));const pris=all.filter(c=>c.pris);
-  const show=todo.slice(0,8);
+function vPad(){const all=L('c');const todo=all.filter(c=>!c.pris).sort((a,b)=>(b.u?1:0)-(a.u?1:0)||(a.ts||0)-(b.ts||0));const pris=all.filter(c=>c.pris).sort((a,b)=>(a.ts||0)-(b.ts||0));
+  const row=c=>`<button class="it${c.pris?' pris':''}" data-act="cpris" data-id="${esc(c.id)}" aria-pressed="${!!c.pris}"><span class="tx">${esc(c.t)}</span>${c.u&&!c.pris?'<span class="u">urgent</span>':''}</button>`;
+  const show=todo.slice(0,10);
   return `<section class="pad"><span class="clip"></span><h2>Courses <button data-act="store">Mode magasin${todo.length?' · '+todo.length:''}</button></h2>
-  ${show.map(c=>`<button class="it" data-act="cpris" data-id="${esc(c.id)}"><span class="tx">${esc(c.t)}</span>${c.u?'<span class="u">urgent</span>':''}</button>`).join('')||'<div class="it" style="color:#9aa6ae">Rien ne manque… écris en bas « lait, pain »</div>'}
-  ${todo.length>8?`<div class="more">et ${todo.length-8} autre${todo.length>9?'s':''} dans le mode magasin</div>`:''}
-  ${pris.length?`<div class="more">${pris.length} déjà pris · <button data-act="cclear" style="color:#2a6fb8;font-weight:700">effacer</button></div>`:''}</section>`}
+  ${show.map(row).join('')}${todo.length>10?`<div class="more">et ${todo.length-10} autre${todo.length>11?'s':''} dans le mode magasin</div>`:''}
+  ${pris.slice(-12).map(row).join('')}
+  ${!all.length?'<div class="it" style="color:#9aa6ae">Rien ne manque… écris en bas « lait, pain »</div>':''}
+  ${pris.length?`<div class="more">${pris.length} barré${pris.length>1?'s':''} · <button data-act="cclear" style="color:#2a6fb8;font-weight:700">effacer les barrés</button></div>`:''}</section>`}
 function vPosts(){const t=today();const tk=L('t').filter(x=>!x.fait).sort((a,b)=>(a.ech||'9')<(b.ech||'9')?-1:(a.ech||'9')>(b.ech||'9')?1:(a.ts||0)-(b.ts||0));
   const mag=['m-red','m-blu','m-grn','m-yel'];
   return `<div class="board-t">Post-its <small>${tk.length?tk.length+' à faire':'tout est fait'}</small></div><div class="posts">
