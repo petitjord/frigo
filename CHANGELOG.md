@@ -1,5 +1,8 @@
 # Journal des versions
 
+## 1.1.1 — 28 novembre 2026
+- Signature plus discrète, gravée en bas de la porte comme une plaque de fabricant.
+
 ## 1.1.0 — 28 novembre 2026
 - Courses : un article touché reste sur le bloc, barré au feutre rouge ; « effacer les barrés » les retire.
 - Fil partagé : chaque mot écrit au feutre devient un message, avec l'étiquette de l'endroit où il a été rangé.
