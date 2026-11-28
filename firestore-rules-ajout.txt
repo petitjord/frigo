@@ -1,0 +1,18 @@
+    // Frigo (carnet de bord du foyer) : accès par code secret (au moins 16 caractères).
+    match /foyers/{code}/items/{id} {
+      allow read, delete: if code.size() >= 16;
+      allow create, update: if code.size() >= 16
+        && request.resource.data.keys().hasOnly(['k','t','ry','u','pris','by','ts','qui','ech','rep','fait','done','plat','ingr','ti','tx','pin','rec','ev'])
+        && request.resource.data.k in ['c','t','r','n','m']
+        && (!('t' in request.resource.data) || (request.resource.data.t is string && request.resource.data.t.size() <= 200))
+        && (!('tx' in request.resource.data) || (request.resource.data.tx is string && request.resource.data.tx.size() <= 5000))
+        && (!('ingr' in request.resource.data) || (request.resource.data.ingr is list && request.resource.data.ingr.size() <= 40))
+        && (!('rec' in request.resource.data) || (request.resource.data.rec is list && request.resource.data.rec.size() <= 5));
+    }
+    match /foyers/{code}/meta/config {
+      allow read: if code.size() >= 16;
+      allow create, update: if code.size() >= 16
+        && request.resource.data.keys().hasOnly(['noms'])
+        && request.resource.data.noms is list && request.resource.data.noms.size() == 2;
+      allow delete: if false;
+    }
