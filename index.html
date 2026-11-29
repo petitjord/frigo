@@ -107,7 +107,7 @@ background-image:linear-gradient(180deg,transparent 30px,#f19a9a 30px 31.5px,tra
 .guess::-webkit-scrollbar{display:none}
 .gc{flex:none;font:700 13px var(--ui);padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.85);color:#33404a;box-shadow:0 2px 8px rgba(0,0,0,.12);min-height:36px}
 .gc.on{background:#1d2328;color:#fff}
-.gp{flex:none;font:600 13px var(--ui);color:var(--mute);align-self:center;padding:0 6px;max-width:60vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gp{flex:none;font:600 13px var(--ui);color:var(--mute);align-self:center;padding:9px 12px;background:rgba(255,255,255,.95);border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.12);max-width:60vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pen{display:flex;align-items:center;gap:8px;background:#fff;border-radius:22px;padding:6px 6px 6px 14px;box-shadow:0 14px 30px rgba(0,0,0,.22),0 0 0 1px rgba(0,0,0,.05)}
 .pen svg{flex:none;color:#e2483d}
 .pen input{flex:1;border:0;outline:0;background:transparent;font:600 25px/1 var(--hand);color:#1d2328;min-height:46px;padding:0}
@@ -191,7 +191,7 @@ body.fil .dock{z-index:55}
 <div class="toast" id="toast" hidden role="status"><span id="tm"></span><button id="tu" hidden>Annuler</button></div>
 <script>
 {
-const VERSION='1.1.1';
+const VERSION='1.2.0';
 const FB_CFG={apiKey:"AIzaSyCRn63fwfcQQ_Po2PYsJwSrP3YydYbcFuw",authDomain:"carnet-biberons.firebaseapp.com",projectId:"carnet-biberons",storageBucket:"carnet-biberons.firebasestorage.app",appId:"1:323340409238:web:0ea1884e5db0c4b6abe5b7"};
 const FB="https://www.gstatic.com/firebasejs/10.14.1/";
 const $=s=>document.querySelector(s);
@@ -209,7 +209,8 @@ const M=['janvier','février','mars','avril','mai','juin','juillet','août','sep
 const cap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
 const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/’/g,"'").trim();
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-const rel=s=>{const t=today();if(s===t)return"aujourd'hui";if(s===add(t,1))return'demain';if(s===add(t,-1))return'hier';const d=D(s);const diff=(d-D(t))/864e5;return diff>0&&diff<7?JC[d.getDay()]+'.':d.getDate()+' '+M[d.getMonth()].slice(0,4)+'.'};
+const rel=s=>{const t=today();if(s===t)return"aujourd'hui";if(s===add(t,1))return'demain';if(s===add(t,-1))return'hier';const d=D(s);const diff=(d-D(t))/864e5;return diff>0&&diff<=7?JC[d.getDay()]+'. '+d.getDate():d.getDate()+' '+MS[d.getMonth()]};
+const MS=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
 const monday=o=>{const d=new Date();d.setHours(12);d.setDate(d.getDate()-((d.getDay()+6)%7)+o*7);return iso(d)};
 
 const RAY=[['fruits','Fruits & légumes','pomme banane tomate salade carotte oignon ail citron avocat courgette poivron fraise orange poire raisin patate champignon concombre brocoli epinard persil basilic coriandre legume fruit kiwi mangue clementine echalote poireau aubergine melon|pomme de terre|haricot vert'],
@@ -279,11 +280,17 @@ function vCards(){const n=L('n').sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||(b.ts||0)-
 
 /* ---------- le feutre : comprendre ce qu'on écrit ---------- */
 const DW={lundi:1,mardi:2,mercredi:3,jeudi:4,vendredi:5,samedi:6,dimanche:0};
-const nextDow=w=>{const d=new Date();d.setHours(12);d.setDate(d.getDate()+((w-d.getDay()+7)%7));return iso(d)};
+const nextDow=w=>{const d=new Date();d.setHours(12);d.setDate(d.getDate()+((w-d.getDay()+7)%7||7));return iso(d)};
 const VERBS='appeler rappeler acheter reserver payer prendre faire sortir laver ranger nettoyer envoyer ecrire repondre preparer reparer changer vider remplir aller passer chercher recuperer deposer inscrire penser commander donner rendre trier poster planifier verifier signer imprimer arroser tondre telephoner contacter organiser offrir emmener amener garder sortir regler resilier renouveler installer monter demander'.split(' ');
 function datePart(n){let ech='',r=n;const rx=[[/\b(aujourd'hui|aujourdhui|ce soir|ce midi|ce matin)\b/,()=>today()],[/\bapres[- ]demain\b/,()=>add(today(),2)],[/\bdemain\b/,()=>add(today(),1)],[/\bce week[- ]?end\b/,()=>nextDow(6)],[/\bla semaine prochaine\b/,()=>add(monday(1),0)],
    [/\b(lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)( prochain)?\b/,m=>nextDow(DW[m[1]])],[/\b(le )?(\d{1,2})\/(\d{1,2})\b/,m=>{const d=new Date();d.setHours(12);d.setMonth(+m[3]-1,+m[2]);if(iso(d)<today())d.setFullYear(d.getFullYear()+1);return iso(d)}]];
   for(const[re,f]of rx){const m=r.match(re);if(m){ech=f(m);r=r.replace(m[0],' ');break}}return{ech,r:r.replace(/\s+/g,' ').trim()}}
+const DISHES=['lasagne','lasagnes','raclette','fondue','tartiflette','curry','chili','chili con carne','couscous','tajine','paella','risotto','gratin','blanquette','pot-au-feu','pot au feu','bourguignon','hachis parmentier','parmentier','ratatouille','croque-monsieur','croque monsieur','croques','crepes','galettes','omelette','quiche','soupe','veloute','salade cesar','salade composee','salade nicoise','burger','burgers','tacos','fajitas','wraps','sushi','sushis','poke','bolognaise','bolo','carbonara','carbo','gnocchis','poulet roti','roti','steak frites','cordon bleu','poisson pane','brandade','moussaka','cassoulet','choucroute','pizza maison','tarte salee','wok','pad thai','ramen','nouilles sautees','riz cantonais','dahl','bowl','buddha bowl','hot dog','kebab','plancha','barbecue','restes','resto','restaurant','mcdo','tartines','pates au','pates a la','poulet basquaise','poulet curry','gratin dauphinois','endives au jambon','hachis','saumon au four','poulet au four','tartare','hamburger','enchiladas','bibimbap','pho','gyoza','cote de boeuf','magret','osso buco','petit sale','lentilles saucisses','pot au feu'];
+function isDish(t){const n=' '+norm(t).replace(/[^a-z0-9' -]/g,' ').replace(/\s+/g,' ')+' ';if(/,/.test(t))return false;
+  if(L('r').some(r=>r.plat&&norm(r.plat).length>2&&norm(r.plat)===n.trim()))return true;
+  if(DISHES.some(d=>n.includes(' '+d+' ')))return true;
+  return /\s(au|aux|a la|a l'|en sauce|facon|maison)\s/.test(n)&&n.trim().split(' ').length>=3&&!/^ ?(lait|creme|huile|eau|jus|sauce|pate|pates a tarte) /.test(n)}
+const nextMeal=()=>new Date().getHours()<14?'m':'s';
 function guess(raw){const s=raw.trim();if(!s)return null;let n=norm(s);
   let m=n.match(/^(✓|✔|v|fait|c'est fait|ok fait|done)\s*[:,\-]?\s+(.+)$/);if(m){const tk=findTask(m[2]);if(tk)return{k:'d',id:tk.id,t:tk.t}}
   m=n.match(/^(note|memo|idee|idees)\s*[:\-]\s*/);if(m)return{k:'n',ti:cap(s.slice(m[0].length).trim())};
@@ -297,6 +304,8 @@ function guess(raw){const s=raw.trim();if(!s)return null;let n=norm(s);
   const buy=dp.r.match(/^(acheter|racheter|il manque|manque|plus de|plus d')\s*(du |de la |des |de l'|d'|le |la |les |l')?/);
   if(buy&&qui===null&&!dp.ech){const rest=t.slice(t.length-(dp.r.length-buy[0].length)).trim();return{k:'c',list:split(rest||t)}}
   const first=(dp.r.split(/[\s,]/)[0]||'');
+  const isVerb0=VERBS.includes(first)||(/(er|ir)$/.test(first)&&first.length>4&&rayon(first)==='autre');
+  if(qui===null&&!isVerb0&&!buy&&isDish(dp.r||n)){const plat=cap(dp.ech?origMinusDate(s):s);return{k:'r',d:dp.ech||today(),sl:dp.ech&&dp.ech!==today()?'s':nextMeal(),plat}}
   const isVerb=VERBS.includes(first)||(/(er|ir)$/.test(first)&&first.length>4&&rayon(first)==='autre');
   if(qui!==null||isVerb||(dp.ech&&!/,/.test(n))){if(dp.ech)t=origMinusDate(t);return{k:'t',t:cap(t),qui:qui===null?(moi===0||moi===1?moi:'nous'):qui,ech:dp.ech}}
   return{k:'c',list:split(s)}}
@@ -308,7 +317,7 @@ function preview(){const v=$('#q').value;const g=v.trim()?guess(v):null;const bo
   if(g.k==='d'&&!forced){box.innerHTML=`<button type="button" class="gc on">✓ Fait</button><span class="gp">${esc(g.t)}</span><button type="button" class="gc" data-act="force" data-v="t">Plutôt un post-it</button>`;return}
   const k=forced||(g.k==='d'?'t':g.k);const lab={c:'Courses',t:'Post-it',r:'Menu',n:'Mémo'};
   let what='';if(k==='c')what=(g.k==='c'?g.list:[v.trim()]).join(' · ');else if(k==='t'&&g.k==='t')what=(g.qui==='nous'?'nous deux':noms()[g.qui])+(g.ech?' · '+rel(g.ech):'');else if(k==='r'&&g.k==='r')what=rel(g.d)+' '+(g.sl==='m'?'midi':'soir');
-  box.innerHTML=Object.entries(lab).map(([kk,l])=>`<button type="button" class="gc${kk===k?' on':''}" data-act="force" data-v="${kk}">${l}</button>`).join('')+(what?`<span class="gp">${esc(what)}</span>`:'')}
+  box.innerHTML=(what?`<span class="gp" style="color:var(--ink);font-weight:800">→ ${esc(what)}</span>`:'')+Object.entries(lab).map(([kk,l])=>`<button type="button" class="gc${kk===k?' on':''}" data-act="force" data-v="${kk}">${l}</button>`).join('')}
 function say(tx,rec,ev){const id='m_'+uid();put(id,{k:'m',tx:String(tx).slice(0,500),rec:rec.map(r=>r[0]+'|'+r[1]),ev:!!ev,by:moiNom(),ts:Date.now()});
   const ms=L('m').sort((a,b)=>(a.ts||0)-(b.ts||0));if(ms.length>200)ms.slice(0,ms.length-200).forEach(m=>del(m.id,false))}
 function doneTask(id,silent){const x=items[id];if(!x)return null;let lab;

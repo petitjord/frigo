@@ -1,5 +1,9 @@
 # Journal des versions
 
+## 1.2.0 — 30 novembre 2026
+- Le feutre reconnaît un plat écrit sans « midi » ni « soir » (« raclette », « pâtes au pesto », « lundi lasagnes ») et le met sur l'ardoise : au prochain repas, ou le soir du jour indiqué.
+- Un jour de la semaine désigne toujours le prochain : écrire « lundi » un lundi vise le lundi suivant.
+
 ## 1.1.1 — 28 novembre 2026
 - Signature plus discrète, gravée en bas de la porte comme une plaque de fabricant.
 
