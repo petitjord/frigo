@@ -1,5 +1,13 @@
 # Journal des versions
 
+## 1.3.0 — 2 décembre 2026
+- Détection revue : les tâches ménagères et rendez-vous (machine, aspirateur, poubelles, rdv…) deviennent des post-its ; « descendre », « mettre », « étendre »… sont reconnus comme des verbes ; un article inconnu de 3 mots ou plus devient un post-it.
+- Listes à puces : « titre : - a - b », une ligne par élément, ou 1. 2. 3. Le titre donne la catégorie (« À faire », « Courses », « Menu », « Idées cadeaux ») et la date (« aujourd'hui », « demain »…). Une liste de menus remplit les soirs suivants.
+- Le feutre accepte plusieurs lignes (collées depuis Notes, par exemple).
+- Fil : toucher un message permet de le ranger autrement (courses, post-it, menu, mémo) ou de le retirer du frigo.
+- Post-its : filtres par personne, groupes (en retard, aujourd'hui, cette semaine…), post-its plus compacts, 6 au maximum sur la porte et une liste rapide avec cases à cocher.
+- Les notifications s'affichent en haut de l'écran.
+
 ## 1.2.0 — 30 novembre 2026
 - Le feutre reconnaît un plat écrit sans « midi » ni « soir » (« raclette », « pâtes au pesto », « lundi lasagnes ») et le met sur l'ardoise : au prochain repas, ou le soir du jour indiqué.
 - Un jour de la semaine désigne toujours le prochain : écrire « lundi » un lundi vise le lundi suivant.
