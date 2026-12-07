@@ -1,4 +1,4 @@
-# Frigo — v1.3.0
+# Frigo — v1.4.0
 
 _Developed by J.P_
 

@@ -1,5 +1,10 @@
 # Journal des versions
 
+## 1.4.0 — 7 décembre 2026
+- À faire : les post-its deviennent une liste sur un porte-bloc, avec trois onglets (Aujourd'hui, À venir, Faits), les filtres par personne et une case à cocher directement sur la porte. Les tâches en retard sont en rouge, celles sans date sont dans « Quand on peut ».
+- Fil : l'en-tête reste visible en défilant, et le bouton bulle devient une croix pour fermer.
+- L'ardoise des menus se replie quand la semaine est vide (« + Prévoir les repas »).
+
 ## 1.3.0 — 2 décembre 2026
 - Détection revue : les tâches ménagères et rendez-vous (machine, aspirateur, poubelles, rdv…) deviennent des post-its ; « descendre », « mettre », « étendre »… sont reconnus comme des verbes ; un article inconnu de 3 mots ou plus devient un post-it.
 - Listes à puces : « titre : - a - b », une ligne par élément, ou 1. 2. 3. Le titre donne la catégorie (« À faire », « Courses », « Menu », « Idées cadeaux ») et la date (« aujourd'hui », « demain »…). Une liste de menus remplit les soirs suivants.
