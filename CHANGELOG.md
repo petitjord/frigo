@@ -1,5 +1,25 @@
 # Journal des versions
 
+## 2.0.0 — 16 décembre 2026
+Nouveau design
+- Porte en émail vert, aimants de formes et de couleurs différentes selon le type, thème sombre refait, nouvelle icône.
+- L'appli s'ouvre sur un résumé du jour : prochain repas, tâches, courses. Cinq rubriques en bas, le fil en haut.
+- Les courses sont toujours triées par rayon : cet écran remplace le mode magasin.
+- Animations : le mot écrit va se poser à sa place, la ligne se barre, la tâche faite tombe. Version douce si « Réduire les animations » est activé.
+
+Données
+- Ce qui est ajouté hors ligne est gardé et envoyé au retour du réseau ; l'appli se reconnecte seule et s'ouvre sans réseau.
+- Rejoindre un frigo demande quoi faire des éléments du téléphone et garde une copie de sécurité.
+- « Annuler » après chaque saisie, suppression et « Courses terminées ». Un menu remplacé est signalé.
+- Fermer une fiche garde ce qui a été écrit.
+
+Corrections
+- « fait … » ne coche plus une tâche sans rapport ; une tâche inconnue est notée comme faite.
+- Une tâche récurrente en retard revient à une date future ; une fin de mois reste une fin de mois.
+- La date change au réveil de l'appli ; la catégorie choisie à la main reste choisie.
+- « on a plus de lait » donne « Lait » ; « pain, lait, appeler maman » sépare courses et tâche.
+- Contrastes, boutons de 44 px, VoiceOver et clavier revus.
+
 ## 1.4.0 — 7 décembre 2026
 - À faire : les post-its deviennent une liste sur un porte-bloc, avec trois onglets (Aujourd'hui, À venir, Faits), les filtres par personne et une case à cocher directement sur la porte. Les tâches en retard sont en rouge, celles sans date sont dans « Quand on peut ».
 - Fil : l'en-tête reste visible en défilant, et le bouton bulle devient une croix pour fermer.
