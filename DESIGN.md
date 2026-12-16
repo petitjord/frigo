@@ -21,5 +21,5 @@ Variables dans `:root` de `index.html`, version claire et sombre.
 
 ## Formes et mouvement
 - Feuilles 14 px d'arrondi, boutons 14 à 16 px, cibles de 44 px minimum.
-- 150 à 340 ms, courbe `cubic-bezier(.16,1,.3,1)` ; vol d'un mot 840 ms, sans bloquer la saisie.
+- 150 à 340 ms, courbe `cubic-bezier(.16,1,.3,1)` ; vol d’un mot 900 ms, sans bloquer la saisie.
 - « Réduire les animations » : fondus courts, aucun déplacement.
