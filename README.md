@@ -1,13 +1,13 @@
-# Frigo — v2.0.0
+# Frigo — v2.1.0
 
 _Developed by J.P_
 
-Carnet de bord du foyer, en forme de porte de frigo : résumé du jour, courses, tâches, menus, mémos et fil partagé.
-On écrit en bas (« lait, pain », « mardi soir curry », « Léa : pharmacie demain », « fait poubelles ») et l'appli range.
+Carnet de bord du foyer, en forme de porte de frigo : ardoise des menus, bloc courses, tâches, fiches mémo et fil partagé.
+On écrit au feutre en bas (« lait, pain », « mardi soir curry », « Léa : pharmacie demain », « fait poubelles ») et l'appli range.
 
 - Appli : https://petitjord.github.io/frigo/
-- Synchro : Firebase (projet carnet-biberons), chemin `foyers/{code}`, règles dans `firestore-rules-ajout.txt` (inchangées en 2.0.0).
+- Synchro : Firebase (projet carnet-biberons), chemin `foyers/{code}`, règles dans `firestore-rules-ajout.txt` (inchangées depuis la 1.4.0).
 - Installation iPhone : Safari → Partager → « Sur l'écran d'accueil ».
 - Produit : `PRODUCT.md`. Design : `DESIGN.md`.
-- Police : Bricolage Grotesque, licence OFL (`bricolage-OFL.txt`).
+- Police : Caveat embarquée, licence OFL (`caveat-OFL.txt`) ; Manrope par Google Fonts.
 - Nouvelle version : changer le numéro dans `index.html`, `sw.js`, `manifest.webmanifest`, `README.md` et `CHANGELOG.md`.

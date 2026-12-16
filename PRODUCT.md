@@ -27,9 +27,8 @@ Une seule ligne pour tout écrire. Pas de formulaire, pas de choix de liste avan
 - Le format des données existantes (`foyers/{code}/items`) ne change pas.
 
 ## Brand Commitments
-- Nom : Frigo. L'idée du frigo est gardée et modernisée.
+- Nom : Frigo. Le visuel d'origine (porte bleue, ardoise, bloc, porte-bloc, écriture à la main) est préféré à la refonte verte de la 2.0.0, abandonnée.
 - Signature discrète « Developed by J.P » avec le numéro de version.
-- L'écran d'ouverture est un résumé du jour : repas, tâches, courses.
 - Ne doit pas ressembler aux autres applis de l'auteur.
 
 ## Product Principles

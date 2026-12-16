@@ -1,5 +1,11 @@
 # Journal des versions
 
+## 2.1.0 — 16 décembre 2026
+- Retour au visuel d'origine : porte bleue, ardoise des menus, bloc courses, porte-bloc « À faire », écriture à la main, mode magasin et ancienne icône.
+- Toutes les corrections de la 2.0.0 sont gardées : rien ne se perd hors ligne, « Annuler » partout, tâches récurrentes, lecture des phrases.
+- Animations gardées et adaptées : le mot va se poser à sa place sous un aimant, l'article se barre au feutre, la tâche faite tombe.
+- Textes pâles un peu plus foncés, boutons un peu plus grands, écriture à la main disponible hors ligne.
+
 ## 2.0.0 — 16 décembre 2026
 Nouveau design
 - Porte en émail vert, aimants de formes et de couleurs différentes selon le type, thème sombre refait, nouvelle icône.
