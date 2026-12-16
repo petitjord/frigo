@@ -1,5 +1,13 @@
 # Journal des versions
 
+## 2.2.0 — 16 décembre 2026
+- La porte s'ouvre : tirer (ou toucher) la poignée la fait pivoter. À l'intérieur, le prochain repas, ce qui manque et les tâches du jour.
+- Les articles manquants sont dessinés en pointillés selon leur rayon et se remplissent de couleur une fois pris.
+- La porte a un poids : elle suit le doigt, et les aimants tremblent quand elle claque.
+- Une étoile se colle sur « À faire » quand toutes les tâches du jour sont faites.
+- Un aimant souvenir change avec la saison.
+- Les messages en haut de l'écran prennent la bonne largeur.
+
 ## 2.1.0 — 16 décembre 2026
 - Retour au visuel d'origine : porte bleue, ardoise des menus, bloc courses, porte-bloc « À faire », écriture à la main, mode magasin et ancienne icône.
 - Toutes les corrections de la 2.0.0 sont gardées : rien ne se perd hors ligne, « Annuler » partout, tâches récurrentes, lecture des phrases.

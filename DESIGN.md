@@ -7,3 +7,5 @@ La porte de frigo d'un couple : émail bleu poudre, ardoise des menus, bloc cour
 - **Écriture :** Caveat (embarquée) pour ce qui est écrit sur le frigo ; Manrope pour les boutons et les feuilles.
 - **Boutons :** 44 px de haut ; 40 px pour les lignes du bloc courses.
 - **Mouvement :** 120 à 360 ms ; un mot posé vole 900 ms jusqu'à sa place, sans bloquer la saisie. « Réduire les animations » : fondus courts seulement.
+- **La porte :** seul grand effet de l'appli. Poignée à gauche, charnière à droite, ressort maison (`pt.a` de 0 à 86°). L'intérieur ne montre que des informations déjà présentes sur la porte. Avec « Réduire les animations », elle s'ouvre sans pivoter lentement.
+- **Récompenses :** rares et méritées (étoile du jour). Pas de confettis ni de son.
