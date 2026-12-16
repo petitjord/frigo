@@ -10,4 +10,5 @@ On écrit au feutre en bas (« lait, pain », « mardi soir curry », « Léa : 
 - Installation iPhone : Safari → Partager → « Sur l'écran d'accueil ».
 - Produit : `PRODUCT.md`. Design : `DESIGN.md`.
 - Police : Caveat embarquée, licence OFL (`caveat-OFL.txt`) ; Manrope par Google Fonts.
-- Nouvelle version : changer le numéro dans `index.html`, `sw.js`, `manifest.webmanifest`, `README.md` et `CHANGELOG.md`.
+- Avec Claude Code : règles dans `CLAUDE.md`, publication avec le skill `publier-frigo`.
+- Tests : `npm install && npx playwright install chromium` une fois, puis `npm test`.
