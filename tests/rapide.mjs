@@ -47,6 +47,7 @@ if (!erreurs.length) {
     ['payer cantine avant vendredi', 't', null], ['aspirateur', 't', 'Aspirateur|0|'],
     ['raclette', 'r', '2026-12-16|m|Raclette'], ['mardi soir curry', 'r', '2026-12-22|s|Curry'], ['ce soir couscous', 'r', '2026-12-16|s|Couscous'],
     ['code wifi : 1234', 'n', null], ['idée cadeau : écharpe', 'n', null],
+    ['gâteaux', 'c', 'Gâteaux'], ['eaux', 'c', 'Eaux'], ['curry', 'r', null], ['couscous', 'r', null], ['menthe', 'c', 'Menthe'],
     ['fait poubelles', 'd', 't1'], ['fait les vitres', 'd', 'null'], ['fait le ménage des chambres', 'd', 'null'], ['fait les plantes', 'd', 't2'],
   ];
   const dire = e => e.k === 'c' ? e.list.join('|') : e.k === 't' ? [e.t, e.qui, e.ech].join('|') : e.k === 'r' ? [e.d, e.sl, e.plat].join('|') : e.k === 'd' ? String(e.id) : e.ti;
@@ -63,6 +64,8 @@ if (!erreurs.length) {
   ok('28 février + 1 mois', addM('2027-02-28') === '2027-03-31', addM('2027-02-28'));
   ok('15 janvier + 1 mois', addM('2027-01-15') === '2027-02-15', addM('2027-01-15'));
   ok('tâche hebdomadaire en retard', prochaine('2026-12-01', 's') === '2026-12-22', prochaine('2026-12-01', 's'));
+  for (const [m, r] of [['Œuf', 'frais'], ['œufs', 'frais'], ['Eaux', 'boissons'], ['Gâteaux', 'epicerie'], ['Pépites de chocolat', 'epicerie'], ['Yaourts grecs', 'frais'], ['Mouchoirs', 'hygiene'], ['Sopalin', 'maison'], ['Lait de coco', 'epicerie'], ['Choux', 'fruits'], ['Trucs', 'autre']])
+    ok(`rayon de « ${m} »`, rayon(m) === r, rayon(m));
   ok('rayons', rayon('lait') === 'frais' && rayon('lait de coco') === 'epicerie' && rayon('couches') === 'enfant');
 }
 if (erreurs.length) { console.error(`Frigo : ${erreurs.length} problème(s) sur ${total} contrôles\n- ` + erreurs.join('\n- ')); process.exit(1); }

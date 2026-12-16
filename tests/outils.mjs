@@ -36,7 +36,7 @@ export function donnees(partage = true) {
   I.n1 = { k: 'n', ti: 'Numéros utiles', tx: 'Médecin, crèche, plombier', pin: false, by: 'Sam', ts: n };
   [['lait, pain de mie, bananes', 'Alex', 'c|Courses +3|c0,c1,c2'], ['Rdv pédiatre demain', 'Sam', 't|À faire · nous deux · demain|t3'], ['mercredi soir raclette', 'Sam', 'r|Menu · ce soir|x']]
     .forEach(([tx, by, r], i) => I['m' + i] = { k: 'm', tx, rec: [r], ev: false, by, ts: n - 6e5 + i * 6e4 });
-  const d = { 'frigo.porte': 1, 'frigo.cache': I, 'frigo.cfg': { noms: ['Alex', 'Sam'] }, 'frigo.moi': 0 };
+  const d = { 'frigo.cache': I, 'frigo.cfg': { noms: ['Alex', 'Sam'] }, 'frigo.moi': 0 };
   return partage ? { ...d, 'frigo.code': 'TESTcodeTESTcode1234', __srv: { ...I } } : d;
 }
 const TYPES = { html: 'text/html', js: 'text/javascript', webmanifest: 'application/json', woff: 'font/woff', png: 'image/png' };

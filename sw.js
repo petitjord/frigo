@@ -1,5 +1,5 @@
 /* Frigo : l'appli s'ouvre sans réseau, ou tout de suite si le réseau est trop lent. */
-const C='frigo-2.2.0',POL='frigo-polices',LIB='frigo-firebase-10.14.1',FB='https://www.gstatic.com/firebasejs/10.14.1/';
+const C='frigo-2.3.0',POL='frigo-polices',LIB='frigo-firebase-10.14.1',FB='https://www.gstatic.com/firebasejs/10.14.1/';
 const SHELL=['./','index.html','manifest.webmanifest','caveat.woff','apple-touch-icon.png','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL.map(u=>new Request(u,{cache:'reload'})))).then(()=>{
   caches.open(LIB).then(c=>Promise.all(['firebase-app.js','firebase-firestore.js'].map(async f=>{if(!await c.match(FB+f))await c.add(FB+f)}))).catch(()=>{});return self.skipWaiting()}))});

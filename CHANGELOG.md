@@ -1,5 +1,10 @@
 # Journal des versions
 
+## 2.3.0 — 16 décembre 2026
+- La porte ne s'ouvre plus : la poignée redevient un simple décor.
+- Œuf, eaux, gâteaux, pépites et une soixantaine d'autres articles vont dans le bon rayon, y compris ceux déjà sur la liste.
+- L'étoile du jour et l'aimant de saison restent.
+
 ## 2.2.0 — 16 décembre 2026
 - La porte s'ouvre : tirer (ou toucher) la poignée la fait pivoter. À l'intérieur, le prochain repas, ce qui manque et les tâches du jour.
 - Les articles manquants sont dessinés en pointillés selon leur rayon et se remplissent de couleur une fois pris.
